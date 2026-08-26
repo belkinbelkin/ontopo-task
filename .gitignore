@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env
+.env.local
+*.log
+.DS_Store
+coverage/
+web/tsconfig.tsbuildinfo
+
+# Working notes and the original brief — kept locally, not part of the submission.
+PLAN.md
+Home Assignment*.pdf

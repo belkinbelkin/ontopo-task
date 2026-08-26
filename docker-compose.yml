@@ -1,0 +1,53 @@
+# One command demo:  docker compose up --build
+#
+# Host port choices are deliberately non-default (5433 / 4000 / 3000) so the demo
+# does not collide with a Postgres you already run locally.
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ontopo
+      POSTGRES_PASSWORD: ontopo
+      POSTGRES_DB: ontopo
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ontopo -d ontopo"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  api:
+    build:
+      context: .
+      dockerfile: server/Dockerfile
+    environment:
+      DATABASE_URL: postgres://ontopo:ontopo@db:5432/ontopo
+      PORT: "4000"
+      HOST: 0.0.0.0
+      NODE_ENV: production
+      # migrate + seed on boot so `docker compose up` is genuinely one command
+      AUTO_MIGRATE: "true"
+      AUTO_SEED: "true"
+    ports:
+      - "4000:4000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    build:
+      context: .
+      dockerfile: web/Dockerfile
+      args:
+        # baked into the static bundle at build time
+        VITE_API_BASE_URL: http://localhost:4000
+    ports:
+      - "3000:80"
+    depends_on:
+      - api
+
+volumes:
+  pgdata:

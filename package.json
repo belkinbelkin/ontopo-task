@@ -1,0 +1,18 @@
+{
+  "name": "ontopo-reservations",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Ontopo home assignment — reservation core vertical slice",
+  "workspaces": ["server", "web"],
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "dev": "npm run dev --workspaces --if-present",
+    "dev:server": "npm run dev -w server",
+    "dev:web": "npm run dev -w web",
+    "build": "npm run build --workspaces --if-present",
+    "migrate": "npm run migrate -w server",
+    "seed": "npm run seed -w server",
+    "test": "npm run test -w server",
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  }
+}
