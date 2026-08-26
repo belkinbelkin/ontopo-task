@@ -41,7 +41,7 @@ tested is a PostgreSQL guarantee. A mocked test here would prove nothing.
 docker compose up -d db && npm install && npm test
 ```
 
-42 tests, ~2 seconds. They create and migrate a separate `ontopo_test` database
+45 tests, ~2 seconds. They create and migrate a separate `ontopo_test` database
 automatically.
 
 ### Develop
