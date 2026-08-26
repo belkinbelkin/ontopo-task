@@ -93,7 +93,13 @@ that refetches underneath it.
   it. A check-then-write has a gap; a concurrent retry blocks on the unique
   index instead, and replays the stored response once the first attempt commits.
 - **Half-open `tstzrange`** so a 20:00–21:30 seating leaves 21:30 bookable.
-  A closed range silently costs the restaurant a turn every night.
+  A closed range silently costs the restaurant a turn every night. Caught by
+  writing the back-to-back test before trusting the range type.
+- **The raw-SQL constraint test fires fewer inserts than the pool has
+  connections.** The AI's version fired 50 through a 30-connection pool and
+  flaked at exactly the 10-second connection timeout — it was measuring pool
+  starvation, not the constraint. Left a comment on the number, because the
+  next person will be tempted to raise it.
 - **Cancelling deletes occupation rows** rather than filtering on
   `status <> 'cancelled'` in every availability query. The constraint only sees
   live rows, so freeing a table is a delete, not a convention the whole codebase
